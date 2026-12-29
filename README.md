@@ -181,7 +181,7 @@ If you add a backend service (e.g., Node.js/Express, FastAPI, or Next.js Route H
 
 For medical support, prescription assistance, or technical queries:
 
-- **24/7 Toll-Free Emergency Helpline**: `1800-890-EMERGENCY`
-- **WhatsApp Support**: `+91 98765 43210`
-- **Email**: [support@emergency.health](mailto:support@emergency.health)
+- **24/7 Toll-Free Emergency Helpline**: `EMERGENCY`
+- **WhatsApp Support**: `+91 9339649653`
+- **Email**: [@nomail](mailto:rohitadak100@gmail.com)
 - **Central Dispatch Hub**: Sector 18 Automated Hub, NCR
