@@ -49,7 +49,7 @@ export default function Page() {
         />
       )}
 
-      {/* Sasta Bazar Transparent Animated Login Popup Modal */}
+      {/* Emergency Transparent Animated Login Popup Modal */}
       <LoginModal
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}

@@ -382,7 +382,7 @@ export default function LiveRiderMap({ order, onDismiss, isModal = false }: Live
         const riderMarker = new gmaps.Marker({
           position: routePath[0],
           map,
-          title: 'Vikram Singh • Sasta Bazar Express Rider',
+          title: 'Vikram Singh • Emergency Express Rider',
           icon: {
             path: gmaps.SymbolPath.FORWARD_CLOSED_ARROW,
             scale: 6.5,

@@ -28,17 +28,17 @@ const PRICE_COMPARISON = [
 
 const FAQ_ITEMS = [
     {
-        question: 'How does Sasta Bazar deliver medicines in under 1 hour?',
+        question: 'How does Emergency deliver medicines in under 1 hour?',
         answer:
             'We operate automated micro-pharmacy dark stores within a 3–4 km radius across city zones. When an order is placed, a registered pharmacist packs and seals the medicine within 4 minutes, and our dedicated delivery fleet delivers it directly to your doorstep in 30–60 minutes.',
     },
     {
-        question: 'How are Sasta Bazar prices so much lower than local chemists?',
+        question: 'How are Emergency prices so much lower than local chemists?',
         answer:
-            'Local chemists mark up prices to pay high retail rentals and distributor commissions. Sasta Bazar procures directly in bulk from verified pharmaceutical manufacturers and passes the entire wholesale margin directly to patients at minimal, honest prices.',
+            'Local chemists mark up prices to pay high retail rentals and distributor commissions. Emergency procures directly in bulk from verified pharmaceutical manufacturers and passes the entire wholesale margin directly to patients at minimal, honest prices.',
     },
     {
-        question: 'Are all medicines available on Sasta Bazar?',
+        question: 'Are all medicines available on Emergency?',
         answer:
             'Yes! We stock over 50,000+ formulations across chronic care (Diabetes, Blood Pressure, Thyroid, Heart), daily acute relief, antibiotics, cold-chain insulin pens, vaccines, pediatric care, and surgical essentials.',
     },
@@ -55,7 +55,7 @@ const FAQ_ITEMS = [
     {
         question: 'Is 24/7 pharmacist support always available?',
         answer:
-            'Yes. Our toll-free emergency helpline (1800-890-SASTA) and WhatsApp assistance are operated 24 hours a day, 7 days a week by licensed pharmacists, including free doctor callbacks for prescription assistance.',
+            'Yes. Our toll-free emergency helpline (1800-890-EMERGENCY) and WhatsApp assistance are operated 24 hours a day, 7 days a week by licensed pharmacists, including free doctor callbacks for prescription assistance.',
     },
 ];
 
@@ -103,7 +103,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             href="tel:18008907278"
                             className="text-slate-900 hover:text-emerald-700 transition flex items-center gap-1 font-bold"
                         >
-                            <PhoneCall className="w-3 h-3 text-emerald-600" /> 24/7 Helpline: 1800-890-SASTA
+                            <PhoneCall className="w-3 h-3 text-emerald-600" /> 24/7 Helpline: 1800-890-EMERGENCY
                         </a>
                         <a
                             href="#connect"
@@ -123,13 +123,13 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                     <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
                         <img
                             src="/sasta-bazar.png"
-                            alt="Sasta-Bazar Logo"
+                            alt="Emergency Logo"
                             className="h-9 w-9 sm:h-11 sm:w-11 object-contain rounded-xl shadow-xs border border-emerald-100 group-hover:scale-105 transition transform"
                         />
                         <div>
                             <div className="flex items-center gap-1.5">
                                 <span className="text-lg sm:text-2xl font-black tracking-tight text-emerald-950">
-                                    Sasta<span className="text-emerald-600">Bazar</span>
+                                    Emergency
                                 </span>
                                 <span className="hidden sm:inline-block text-[10px] bg-emerald-100 text-emerald-900 font-extrabold px-1.5 py-0.5 rounded-md border border-emerald-200 uppercase tracking-wider">
                                     Fast & Affordable
@@ -211,7 +211,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="px-3 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition"
                             >
-                                About Sasta Bazar
+                                About Emergency
                             </a>
                             <a
                                 href="#features"
@@ -289,7 +289,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
 
                             {/* Subtitle */}
                             <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                                Welcome to <strong>Sasta Bazar</strong>. We bypass retail chemist markups and store rents to deliver verified prescription medicines & daily healthcare essentials directly to your home in under 1 hour, backed by 24/7 pharmacist support and a 3-day return policy.
+                                Welcome to <strong>Emergency</strong>. We bypass retail chemist markups and store rents to deliver verified prescription medicines & daily healthcare essentials directly to your home in under 1 hour, backed by 24/7 pharmacist support and a 3-day return policy.
                             </p>
 
                             {/* 6 Key Highlights Pills */}
@@ -405,13 +405,13 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
 
                         <div className="lg:col-span-6 space-y-5">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold uppercase tracking-wider border border-emerald-200">
-                                <Building2 className="w-3.5 h-3.5 text-emerald-700" /> About Sasta Bazar
+                                <Building2 className="w-3.5 h-3.5 text-emerald-700" /> About Emergency
                             </span>
                             <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
                                 India&apos;s Honest, Patient-First Pharmacy Network
                             </h2>
                             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                Sasta Bazar was founded on a simple principle: <strong>healthcare and life-saving medicines should be genuinely affordable and immediately accessible</strong>.
+                                Emergency was founded on a simple principle: <strong>healthcare and life-saving medicines should be genuinely affordable and immediately accessible</strong>.
                             </p>
                             <p className="text-slate-600 text-sm leading-relaxed">
                                 Traditional retail pharmacies add 20% to 50% markups to cover expensive commercial rents, middlemen, and distributor cuts. We changed that by building automated dark-store micro-pharmacies located within 3–4 km of residential neighborhoods. By procuring directly from pharmaceutical manufacturers in bulk, we pass 100% of the wholesale savings directly to you with guaranteed 1-hour doorstep delivery.
@@ -437,7 +437,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             <div className="flex items-center gap-4">
                                 <img
                                     src="/sasta-bazar.png"
-                                    alt="Sasta-Bazar App"
+                                    alt="Emergency App"
                                     className="h-16 w-16 object-contain rounded-2xl shadow-md border border-white"
                                 />
                                 <div>
@@ -602,7 +602,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             <div className="pt-5 mt-5 border-t border-slate-100 space-y-2 text-xs text-slate-500">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                                    <span>Toll-free 1800-890-SASTA & WhatsApp direct support</span>
+                                    <span>Toll-free 1800-890-EMERGENCY & WhatsApp direct support</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -624,7 +624,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                     3-Days Easy Return Policy
                                 </h3>
                                 <p className="text-sm text-slate-600 leading-relaxed">
-                                    Doctor changed the dosage or prescribed an alternative? Local chemists flatly refuse returns, but at Sasta Bazar, we give you a <strong>3-Day Hassle-Free Return Policy</strong>. A courier rider will pick up intact sealed medicines from your home with zero pickup charges and immediate refund.
+                                    Doctor changed the dosage or prescribed an alternative? Local chemists flatly refuse returns, but at Emergency, we give you a <strong>3-Day Hassle-Free Return Policy</strong>. A courier rider will pick up intact sealed medicines from your home with zero pickup charges and immediate refund.
                                 </p>
                             </div>
 
@@ -688,7 +688,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                 Why Pay Full MRP at Offline Chemists?
                             </h2>
                             <p className="text-slate-600 text-sm leading-relaxed">
-                                Offline medical shops charge full printed MRP to cover retail rent, distributor margins, and storefront overhead. Sasta Bazar works with certified direct pharmacy fulfillment hubs, bringing you honest minimal prices for everyday and chronic medication.
+                                Offline medical shops charge full printed MRP to cover retail rent, distributor margins, and storefront overhead. Emergency works with certified direct pharmacy fulfillment hubs, bringing you honest minimal prices for everyday and chronic medication.
                             </p>
 
                             <div className="space-y-3 pt-2">
@@ -749,7 +749,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                             <tr className="border-b border-slate-100 text-slate-400 font-bold uppercase tracking-wider text-[11px]">
                                                 <th className="py-2.5 px-2">Popular Medicine</th>
                                                 <th className="py-2.5 px-2 text-center text-slate-500">Regular Chemist MRP</th>
-                                                <th className="py-2.5 px-2 text-center text-emerald-900 font-bold bg-emerald-50/70 rounded-t-lg">Sasta Bazar Price</th>
+                                                <th className="py-2.5 px-2 text-center text-emerald-900 font-bold bg-emerald-50/70 rounded-t-lg">Emergency Price</th>
                                                 <th className="py-2.5 px-2 text-right text-emerald-700 font-bold">Your Savings</th>
                                             </tr>
                                         </thead>
@@ -790,7 +790,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             Got Questions?
                         </span>
                         <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-                            Frequently Asked Questions About Sasta Bazar
+                            Frequently Asked Questions About Emergency
                         </h2>
                         <p className="text-slate-600 text-sm">
                             Clear answers on how we guarantee 1-hour delivery, minimal prices, and seamless returns.
@@ -837,7 +837,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             Always Here For You
                         </span>
                         <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                            Connect with Sasta Bazar
+                            Connect with Emergency
                         </h2>
                         <p className="text-slate-600 text-sm">
                             Reach our licensed pharmacists, customer care, and emergency dispatch teams 24 hours a day, 7 days a week.
@@ -859,7 +859,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                 href="tel:18008907278"
                                 className="inline-flex items-center gap-2 text-sm font-black text-emerald-700 hover:text-emerald-800 pt-1"
                             >
-                                <span>1800-890-SASTA (Toll-Free)</span>
+                                <span>1800-890-EMERGENCY (Toll-Free)</span>
                                 <ArrowRight className="w-4 h-4" />
                             </a>
                         </div>
@@ -894,10 +894,10 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                 For corporate bulk medicine supplies, partner queries, or official regulatory documentation.
                             </p>
                             <a
-                                href="mailto:support@sastabazar.health"
+                                href="mailto:support@emergency.health"
                                 className="btn-press inline-flex items-center gap-2 text-sm font-black text-emerald-700 hover:text-emerald-800 pt-1"
                             >
-                                <span>support@sastabazar.health</span>
+                                <span>support@emergency.health</span>
                                 <ArrowRight className="w-4 h-4" />
                             </a>
                         </div>
@@ -993,7 +993,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                 <div className="bg-slate-50 p-3.5 rounded-xl text-xs text-slate-600 space-y-1.5 border border-slate-100">
                                     <p className="font-bold text-slate-800">What happens after you upload?</p>
                                     <p>1. Our registered pharmacist reviews medicine names & dosages in 3 mins.</p>
-                                    <p>2. We apply Sasta Bazar minimal prices (saving you 20%–70%).</p>
+                                    <p>2. We apply Emergency minimal prices (saving you 20%–70%).</p>
                                     <p>3. Express rider is dispatched for 1-hour doorstep delivery.</p>
                                 </div>
                             </div>
@@ -1035,7 +1035,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                                         <span className="text-emerald-800 font-bold">₹152 (Save 30%)</span>
                                     </div>
                                     <div className="pt-2 border-t border-slate-200 flex justify-between font-black text-slate-900 text-sm">
-                                        <span>Total Sasta Bazar Bill</span>
+                                        <span>Total Emergency Bill</span>
                                         <span className="text-emerald-800">₹447 (Free 1-Hr Delivery)</span>
                                     </div>
                                 </div>
@@ -1078,11 +1078,11 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                             <div className="flex items-center gap-2.5 text-white">
                                 <img
                                     src="/sasta-bazar.png"
-                                    alt="Sasta-Bazar"
+                                    alt="Emergency"
                                     className="h-9 w-9 object-contain rounded-xl"
                                 />
                                 <span className="text-xl font-black tracking-tight text-white">
-                                    Sasta<span className="text-emerald-400">Bazar</span>
+                                    Emergency
                                 </span>
                             </div>
                             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
@@ -1096,7 +1096,7 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                         <div>
                             <h4 className="text-white font-bold text-sm mb-3">Quick Navigation</h4>
                             <ul className="space-y-2 text-xs">
-                                <li><a href="#about" className="hover:text-white transition">About Sasta Bazar</a></li>
+                                <li><a href="#about" className="hover:text-white transition">About Emergency</a></li>
                                 <li><a href="#features" className="hover:text-white transition">6 Key Features</a></li>
                                 <li><a href="#minimal-pricing" className="hover:text-white transition">Minimal Price Table</a></li>
                                 <li><a href="#faqs" className="hover:text-white transition">Frequently Asked Questions</a></li>
@@ -1118,16 +1118,16 @@ export default function LandingPage({ onNavigateLogin, onNavigateDashboard }: La
                         <div>
                             <h4 className="text-white font-bold text-sm mb-3">24/7 Emergency Support</h4>
                             <ul className="space-y-2 text-xs">
-                                <li className="font-bold text-emerald-400">Toll-Free: 1800-890-SASTA</li>
+                                <li className="font-bold text-emerald-400">Toll-Free: 1800-890-EMERGENCY</li>
                                 <li>WhatsApp: +91 98765 43210</li>
-                                <li>support@sastabazar.health</li>
+                                <li>support@emergency.health</li>
                                 <li>Sector 18 Automated Hub, NCR</li>
                             </ul>
                         </div>
                     </div>
 
                     <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-                        <p>© 2026 Sasta Bazar Health Technologies Pvt. Ltd. All rights reserved.</p>
+                        <p>© 2026 Emergency Health Technologies Pvt. Ltd. All rights reserved.</p>
                         <div className="flex gap-6">
                             <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
                             <span className="hover:text-slate-400 cursor-pointer">Terms of Service</span>

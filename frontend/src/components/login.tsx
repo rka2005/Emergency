@@ -83,7 +83,7 @@ export function LoginForm({
   const handleDemoFill = () => {
     setName('Aarav Sharma');
     setEmail('aarav.sharma@example.com');
-    setPassword('SastaBazar@2026');
+    setPassword('Emergency@2026');
     setPhone('+91 98765 43210');
     setAddress('Flat 402, Emerald Heights, Sector 18');
     setError('');
@@ -129,12 +129,12 @@ export function LoginForm({
         <div className="flex justify-center mb-3">
           <img
             src="/sasta-bazar.png"
-            alt="Sasta-Bazar Logo"
+            alt="Emergency Logo"
             className="h-16 w-16 object-contain rounded-2xl shadow-sm border border-slate-100"
           />
         </div>
         <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-          Sasta<span className="text-teal-700">Bazar</span>
+          Emergency
         </h2>
         <p className="text-xs text-slate-500 font-medium mt-0.5">
           Fast & Affordable Healthcare • 1-Hour Doorstep Delivery
@@ -351,7 +351,7 @@ export default function LoginPage(props: LoginProps) {
             }}
             className="btn-press inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-700 mb-6 transition"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Sasta Bazar Home
+            <ArrowLeft className="w-4 h-4" /> Back to Emergency Home
           </Link>
 
           <div className="bg-white py-6 sm:py-8 px-5 sm:px-10 shadow-xl rounded-3xl border border-slate-200">

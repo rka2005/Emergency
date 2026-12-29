@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sasta Bazar | India's Most Affordable 1-Hour Medicine Delivery",
+  title: "Emergency | India's Most Affordable 1-Hour Medicine Delivery",
   description: "Get all medicines at guaranteed minimal prices with lightning-fast 1-hour doorstep delivery, 24/7 pharmacist support, easy 3-day returns, and instant prescription upload.",
   icons: {
     icon: "/sasta-bazar.png",

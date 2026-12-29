@@ -526,7 +526,7 @@ export default function DashboardPage({ user: propUser, onRequireLogin, onLogout
             className="flex shrink-0 items-center gap-2 md:w-56"
           >
             <img src="/sasta-bazar.png" alt="" className="h-9 w-9 rounded-xl object-contain" />
-            <span className="text-lg font-black">Sasta<span className="text-emerald-600">Bazar</span></span>
+            <span className="text-lg font-black">Emergency</span>
           </Link>
 
           <div className="ml-auto flex items-center gap-2">
@@ -579,7 +579,7 @@ export default function DashboardPage({ user: propUser, onRequireLogin, onLogout
         {tab === 'home' && (
           <>
             <div>
-              <h1 className="text-2xl font-extrabold">{user ? `Hello, ${user.name}` : 'Welcome to SastaBazar'}</h1>
+              <h1 className="text-2xl font-extrabold">{user ? `Hello, ${user.name}` : 'Welcome to Emergency'}</h1>
               <p className="text-sm text-slate-500">
                 {formattedToday}
               </p>
