@@ -19,9 +19,194 @@ import {
   ShieldCheck,
   ThermometerSnowflake,
   X,
+  XCircle,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+
+export const CANCELLATION_REASONS = [
+  'Ordered by mistake',
+  'Doctor changed prescription',
+  'Wrong delivery address',
+  'Delivery is taking too long',
+  'Found a better price / alternative',
+  'Other',
+] as const;
+
+export interface CancelOrderModalProps {
+  isOpen: boolean;
+  orderId: string;
+  onClose: () => void;
+  onConfirm: (reason: string) => void;
+}
+
+export function CancelOrderModal({ isOpen, orderId, onClose, onConfirm }: CancelOrderModalProps) {
+  const [selectedReason, setSelectedReason] = useState<string>('');
+  const [customNote, setCustomNote] = useState('');
+  const [validationError, setValidationError] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const handleClose = () => {
+    setSelectedReason('');
+    setCustomNote('');
+    setValidationError('');
+    onClose();
+  };
+
+  const handleConfirm = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedReason) {
+      setValidationError('Please select a reason for cancelling this order.');
+      return;
+    }
+    const trimmed = customNote.trim();
+    if (selectedReason === 'Other' && trimmed.length < 5) {
+      setValidationError('Please briefly explain your reason (at least 5 characters).');
+      return;
+    }
+    const finalReason =
+      selectedReason === 'Other'
+        ? trimmed
+        : trimmed
+        ? `${selectedReason} — ${trimmed}`
+        : selectedReason;
+
+    setSelectedReason('');
+    setCustomNote('');
+    setValidationError('');
+    onConfirm(finalReason);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-order-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm animate-backdrop-fade"
+    >
+      <form
+        onSubmit={handleConfirm}
+        className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl animate-modal-pop"
+      >
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close cancellation dialog"
+          className="absolute top-4 right-4 z-10 cursor-pointer rounded-xl border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        <div className="mb-4 flex items-start gap-3 pr-8">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+            <XCircle className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 id="cancel-order-title" className="text-lg font-extrabold text-slate-900">
+              Cancel Order {orderId}?
+            </h3>
+            <p className="text-xs text-slate-600">
+              Please select a valid reason before the rider reaches your doorstep.
+            </p>
+          </div>
+        </div>
+
+        <fieldset className="space-y-2">
+          <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+            Cancellation Reason
+          </legend>
+          {CANCELLATION_REASONS.map((reason) => {
+            const active = selectedReason === reason;
+            return (
+              <label
+                key={reason}
+                className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
+                  active
+                    ? 'border-red-500 bg-red-50/70 text-red-900'
+                    : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-slate-300'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="cancel-reason"
+                  value={reason}
+                  checked={active}
+                  onChange={() => {
+                    setSelectedReason(reason);
+                    setValidationError('');
+                  }}
+                  className="h-4 w-4 accent-red-600"
+                />
+                <span>{reason}</span>
+              </label>
+            );
+          })}
+        </fieldset>
+
+        <div className="mt-4">
+          <label
+            htmlFor="cancel-order-note"
+            className="mb-1 block text-xs font-bold text-slate-700"
+          >
+            {selectedReason === 'Other'
+              ? 'Please specify your reason (required)'
+              : 'Additional details (optional)'}
+          </label>
+          <textarea
+            id="cancel-order-note"
+            rows={2}
+            value={customNote}
+            onChange={(e) => {
+              setCustomNote(e.target.value);
+              if (validationError) setValidationError('');
+            }}
+            placeholder={
+              selectedReason === 'Other'
+                ? 'Tell us why you want to cancel...'
+                : 'Any extra note for our team'
+            }
+            className="w-full rounded-xl border border-slate-300 bg-slate-50/80 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20"
+          />
+        </div>
+
+        {validationError && (
+          <p role="alert" className="mt-2 text-xs font-bold text-red-700">
+            {validationError}
+          </p>
+        )}
+
+        <div className="mt-5 flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="flex-1 cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100"
+          >
+            Keep Order
+          </button>
+          <button
+            type="submit"
+            className="flex-1 cursor-pointer rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-red-700"
+          >
+            Confirm Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
 
 export interface ActiveOrderTrackingInfo {
   orderId: string;
@@ -242,20 +427,37 @@ function interpolateRoute(points: RoutePoint[], progress: number) {
 export interface LiveRiderMapProps {
   order: ActiveOrderTrackingInfo;
   onDismiss?: () => void;
+  onCancelOrder?: (reason: string) => void;
+  onDelivered?: () => void;
+  isDelivered?: boolean;
   isModal?: boolean;
 }
 
-export default function LiveRiderMap({ order, onDismiss, isModal = false }: LiveRiderMapProps) {
+export default function LiveRiderMap({
+  order,
+  onDismiss,
+  onCancelOrder,
+  onDelivered,
+  isDelivered: isDeliveredProp = false,
+  isModal = false,
+}: LiveRiderMapProps) {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() || '';
 
-  const [progress, setProgress] = useState(0.28);
+  const [progress, setProgress] = useState(0.08);
   const [isPlaying, setIsPlaying] = useState(true);
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 4>(1);
   const [zoom, setZoom] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isCancelOpen, setIsCancelOpen] = useState(false);
   const [mapMode, setMapMode] = useState<'loading' | 'google' | 'fallback'>(
     googleMapsApiKey ? 'loading' : 'fallback'
   );
+
+  const deliveredNotifiedRef = useRef(false);
+  const onDeliveredRef = useRef(onDelivered);
+  useEffect(() => {
+    onDeliveredRef.current = onDelivered;
+  }, [onDelivered]);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const googleMapRef = useRef<GoogleMapInstance | null>(null);
@@ -264,6 +466,16 @@ export default function LiveRiderMap({ order, onDismiss, isModal = false }: Live
   const googleMapsNsRef = useRef<GoogleMapsNamespace | null>(null);
 
   const totalEtaMinutes = order.etaMinutes ?? 12;
+
+  useEffect(() => {
+    if (progress >= 0.98 && !deliveredNotifiedRef.current) {
+      deliveredNotifiedRef.current = true;
+      onDeliveredRef.current?.();
+    }
+  }, [progress]);
+
+  const isOrderDelivered = isDeliveredProp || progress >= 0.98;
+  const canCancel = Boolean(onCancelOrder) && !isOrderDelivered;
 
   useEffect(() => {
     if (!isPlaying || progress >= 1) return;
@@ -489,7 +701,7 @@ export default function LiveRiderMap({ order, onDismiss, isModal = false }: Live
     setIsPlaying(true);
   };
 
-  const deliveryAddress = order.address || 'Flat 402, Emerald Heights, Sector 18';
+  const deliveryAddress = order.address || 'Your delivery address';
 
   return (
     <div className="bg-white rounded-3xl border border-emerald-200/80 shadow-lg overflow-hidden">
@@ -894,8 +1106,42 @@ export default function LiveRiderMap({ order, onDismiss, isModal = false }: Live
               })}
             </div>
           </div>
+
+          {/* Cancel Order (available only before arrival at destination) */}
+          {onCancelOrder && (
+            <div className="pt-2 border-t border-slate-200">
+              {canCancel ? (
+                <button
+                  type="button"
+                  onClick={() => setIsCancelOpen(true)}
+                  className="btn-press flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700 transition hover:bg-red-100 hover:border-red-300"
+                >
+                  <XCircle className="h-4 w-4" />
+                  <span>Cancel Order</span>
+                </button>
+              ) : (
+                <div className="flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span>Delivered — Cancellation closed</span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
+
+      {onCancelOrder && (
+        <CancelOrderModal
+          isOpen={isCancelOpen && canCancel}
+          orderId={order.orderId}
+          onClose={() => setIsCancelOpen(false)}
+          onConfirm={(reason) => {
+            setIsCancelOpen(false);
+            setIsPlaying(false);
+            onCancelOrder(reason);
+          }}
+        />
+      )}
     </div>
   );
 }

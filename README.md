@@ -8,9 +8,9 @@
 
 Traditional retail pharmacies mark up medicine prices to cover storefront rentals and distributor margins, and often lack stock or return flexibility. **Emergency** bridges this gap with a patient-first digital storefront and pharmacy dashboard that provides:
 
-- **Landing Experience (`/`)**: Value proposition, live MRP vs. Emergency price comparison table, 6 core service pillars, interactive Rx upload simulator modal, FAQ accordion, and 24/7 support & callback request form.
+- **Landing Experience (`/`)**: Value proposition, live MRP vs. Emergency price comparison table, 6 core service pillars, FAQ accordion, and 24/7 support & callback request form.
 - **Pharmacy Dashboard (`/dashboard`)**: Searchable and filterable medicine catalog, OTC-only filter, prescription (`Rx`) file upload & order flow, daily medication timetable & dose tracker, shopping cart drawer, past order history with one-click reorder, and live rider map tracking.
-- **Authentication Portal (`/login` & Modal)**: Seamless Sign In / Sign Up flows with instant demo credential autofill and browser session persistence.
+- **Authentication Portal (`/login` & Modal)**: Seamless Sign In / Sign Up flows with browser session persistence.
 
 ---
 
@@ -32,12 +32,12 @@ The primary goal of **Emergency** is to make life-saving and everyday healthcare
 | **1-Hour Express Delivery** | Fulfillment | Hyper-local dark-store dispatch model with per-medicine ETA badges (`25–42 mins`) and cold-chain (`2–8°C`) indicators. |
 | **Minimal Wholesale Pricing** | Pricing | Built-in MRP discount calculation (`% OFF`) on every catalog item plus a live price comparison benchmark table on the landing page. |
 | **Search & Category Filtering** | Catalog | Real-time search by medicine name or salt composition, 5 category filters (`Fever & Pain`, `Cold & Immunity`, `Diabetes & Heart`, `First Aid & Devices`, `Digestive Care`), and a `No prescription needed` (OTC) toggle. |
-| **Prescription (Rx) Upload** | Compliance | Upload doctor prescriptions (`JPG`, `PNG`, or `PDF` up to `5 MB` on the dashboard) with optional Rx medicine selection, pharmacist notes, and instant verification simulation on the landing page. |
+| **Prescription (Rx) Upload** | Compliance | Upload doctor prescriptions (`JPG`, `PNG`, or `PDF` up to `5 MB` on the dashboard) with optional Rx medicine selection and pharmacist notes. |
 | **Daily Medicine Timetable** | Adherence | Configure Morning, Afternoon, and Night slots, dose quantities (`0.5`, `1`, `2`), duration (`1–90` days), and food timing (`Before food` / `After food`), with automatic strip calculation and one-click cart addition. |
 | **Live Rider Tracking Map** | Tracking | Real-time route visualization using Google Maps JavaScript API (with an automatic interactive SVG map fallback), play/pause/reset controls, speed toggle (`1x`/`2x`/`4x`), zoom, and fullscreen mode. |
 | **Shopping Cart & Checkout** | Ordering | Slide-over cart drawer with quantity steppers, MRP savings breakdown, free delivery summary, Rx attachment enforcement for Rx items, and order confirmation. |
 | **Order History & Reorder** | Account | Persistent per-user order history showing order IDs (`SB-XXXXXX`), timestamps, Rx notes/files, and one-click reorder into the cart. |
-| **Patient Auth Portal** | Authentication | Modal and dedicated `/login` page supporting Sign In, Sign Up, and a one-click **Demo Fill** helper (`Emergency@2026`). |
+| **Patient Auth Portal** | Authentication | Modal and dedicated `/login` page supporting Sign In and Sign Up with browser session persistence. |
 | **24/7 Support & FAQs** | Assistance | Interactive FAQ accordion, toll-free helpline, WhatsApp link, email contact, and a 3-minute pharmacist callback request form. |
 
 ---
@@ -160,7 +160,6 @@ If you add a backend service (e.g., Node.js/Express, FastAPI, or Next.js Route H
 
 ## Useful Tips
 
-- **Instant Demo Login**: On the Sign In modal or `/login` page, click the demo-fill button to populate sample credentials (`aarav.sharma@example.com` / `Emergency@2026`) and explore the full dashboard immediately.
 - **Map Testing Without an API Key**: You can test every tracking control (Play/Pause, `1x`/`2x`/`4x` speed, Reset, Zoom, and Fullscreen) without configuring Google Maps—the SVG fallback renders the complete delivery route out of the box.
 - **Prescription Upload Limits**: On the dashboard, Rx uploads validate file types (`image/*` and `application/pdf`) and enforce a maximum size of **5 MB**.
 - **Resetting Local Data**: Because sessions, medicine timetables, and order history live in `localStorage`, clearing your browser site data (or signing out) cleanly resets your local state.
